@@ -1,5 +1,5 @@
-# Homebrew: /opt/homebrew on Apple Silicon, /usr/local on Intel
-if [[ $OSTYPE == darwin* ]]; then BREW=/opt/homebrew; [[ -d $BREW ]] || BREW=/usr/local; fi
+# Homebrew: /opt/homebrew on Apple Silicon, /usr/local on Intel. Unset without brew, e.g. MacPorts or Linux
+for prefix in /opt/homebrew /usr/local; do [[ -x $prefix/bin/brew ]] && { BREW=$prefix; break; }; done
 # MacPorts. Set here as well as .zprofile, which the dotfiles overwrite
 [[ -d /opt/local/bin ]] && export PATH="/opt/local/bin:/opt/local/sbin:$PATH"
 
